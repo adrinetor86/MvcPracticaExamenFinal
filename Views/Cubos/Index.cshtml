@@ -1,0 +1,91 @@
+﻿@model List<Cubo>
+@{
+    List<Cubo> favoritos= memoryCache.Get<List<Cubo>>("FAVORITOS"); 
+
+}
+<h1>Listado de cubos</h1>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Modelo</th>
+        <th>Marca</th>
+        <th>Imagen</th>
+        <th>Precio</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (Cubo cubo in Model)
+    {
+        <tr>
+            <td>@cubo.IdCubo</td>
+            <td>@cubo.Nombre</td>
+            <td>@cubo.Modelo</td>
+            <td>@cubo.Marca</td>
+            <td>
+                <img src="@cubo.Imagen" alt="@cubo.Nombre" style="width:80px;height:auto;" />
+            </td>
+            <td>@cubo.Precio.ToString("C")</td>
+            <td>
+                
+                <a asp-controller="Compras"
+                   asp-action="AlmacenarCarrito"
+                   asp-route-idCubo="@cubo.IdCubo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-carrito">
+                        <circle cx="8" cy="21" r="1"></circle>
+                        <circle cx="19" cy="21" r="1"></circle>
+                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                        <path d="M12 7v6"></path>
+                        <path d="M9 10h6"></path>
+                    </svg>
+                </a>
+                
+                @if (favoritos == null)
+                {
+                    <a asp-controller="Cubos"
+                       asp-action="MarcarFavorito"
+                       asp-route-idCubo="@cubo.IdCubo">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-favorito">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+
+                    </a>
+                }
+                else
+                {
+                    //DEBEMOS PREGUNTAR SI EXISTE EL EMPLEADO CON EL ID QUE HEMOS ALMACENADO
+                    //BUSCAMOS DENTRO DE FAVORITO SI ESTA NUESTRO EMPLEADO
+                    Cubo cuboFavorito = favoritos.Find(x => x.IdCubo == @cubo.IdCubo);
+
+                    if (cuboFavorito == null)
+                    {
+                        <a asp-controller="Cubos"
+                           asp-action="MarcarFavorito"
+                           asp-route-idCubo="@cubo.IdCubo">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-favorito">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Cubos"
+                           asp-action="MarcarFavorito"
+                           asp-route-idCubo="@cubo.IdCubo">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#EF4444" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-favorito">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </a>
+                    }
+                }
+
+
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

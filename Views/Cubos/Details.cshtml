@@ -1,0 +1,53 @@
+﻿@model Cubo
+
+<h1>Detalle del cubo</h1>
+
+<table class="table table-bordered align-middle">
+    <tbody>
+    <tr>
+        <th style="width: 180px;">Id</th>
+        <td>@Model.IdCubo</td>
+    </tr>
+    <tr>
+        <th>Nombre</th>
+        <td>@Model.Nombre</td>
+    </tr>
+    <tr>
+        <th>Modelo</th>
+        <td>@Model.Modelo</td>
+    </tr>
+    <tr>
+        <th>Marca</th>
+        <td>@Model.Marca</td>
+    </tr>
+    <tr>
+        <th>Imagen</th>
+        <td>
+            <img src="@Model.Imagen" alt="@Model.Nombre" style="width:180px;height:auto;" />
+        </td>
+    </tr>
+    <tr>
+        <th>Precio</th>
+        <td>@Model.Precio.ToString("C")</td>
+    </tr>
+    </tbody>
+</table>
+
+<a asp-controller="Cubos" asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>title</title>
+</head>
+<body>
+<div>
+      
+</div>
+</body>
+</html>

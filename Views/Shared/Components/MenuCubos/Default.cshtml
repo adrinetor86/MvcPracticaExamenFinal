@@ -1,0 +1,22 @@
+﻿
+@using MvcPracticaExamenFinal.Controllers
+@model List<Cubo>
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Coches
+    </a>
+    <ul class="dropdown-menu dropdown-menu-dark">
+        @foreach (Cubo cubo in Model)
+        {
+            <li>
+                <a class="dropdown-item" 
+                   asp-controller="Cubos"
+                   asp-action="Details"
+                   asp-route-idCubo="@cubo.IdCubo">
+                    @cubo.Modelo
+                </a>
+            </li>
+        }
+    </ul>
+</li>
